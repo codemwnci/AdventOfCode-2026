@@ -21,7 +21,11 @@ class Day02 {
     }
 
     fun puzzle2() {
-        input.toList().sortedByDescending { distanceTo(it, 0) }.joinToString("")
+        // The order will always be 'rvbgyo', so to sort the list, we can just use the same 'distanceTo' method, and sortDescending
+        // because a value of 'r' will have a distance of 6, 'v' = 5, 'b' = 4 etc. So we can simply set the 'cursor position' to zero
+        // each time, calculate the distance, and use the number as the sorting value.
+        // Once we have the sorted list, we can just use the same Fold that we used in Part 1
+        input.toList().sortedByDescending { distanceTo(it, 0) }
             .fold(0) { acc, ch -> acc + distanceTo(ch, acc) }.printAnswer()
     }
 }
