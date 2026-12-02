@@ -21,10 +21,7 @@ class Day02 {
     }
 
     fun puzzle2() {
-        val reorderedInput = input.groupingBy { it }.eachCount().entries
-            .sortedByDescending { distanceTo(it.key, 0) }
-            .joinToString("") { it.key.toString().repeat(it.value) }
-
-        reorderedInput.fold(0) { acc, ch -> acc + distanceTo(ch, acc) }.printAnswer()
+        input.toList().sortedByDescending { distanceTo(it, 0) }.joinToString("")
+            .fold(0) { acc, ch -> acc + distanceTo(ch, acc) }.printAnswer()
     }
 }
