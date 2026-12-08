@@ -33,7 +33,7 @@ class Day08 {
     // we also have to then include the Seed (because it grows from the seed), so `len = seedL + N(N+1)/2`
     // Triangular roots are then used to calculate the step
     fun puzzle2() {
-        (0..len).joinToString("") {
+        (0..< len).joinToString("") {
             calcChatAt(100_000_000_000_000L + start + it - 1).toString()
         }.printAnswer()
     }
