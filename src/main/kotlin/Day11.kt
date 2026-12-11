@@ -11,7 +11,7 @@ class Day11 {
     private val file = File("inputs/day11.txt")
     private val instructions = file.readLines().map { it.drop(6).split(" ").let {
         val op = it[1][0]
-        val arg = if (it[1][0] == '-') it[0].toLong() else it[2].toLong()
+        val arg = if (op == '-') it[0].toLong() else it[2].toLong()
         val conditionOp = if (it.size > 5) it[5][0] else null
         val conditionArg = if (it.size > 5) it[6].toLong() else null
         Instr(op, arg, conditionOp, conditionArg)
